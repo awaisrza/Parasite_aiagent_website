@@ -36,7 +36,7 @@ export function Footer() {
               href="#top"
               className="font-serif text-2xl tracking-tight text-foreground"
             >
-              Parasaite
+              Parasite
             </a>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">
               AI voice agents for teams that can&apos;t afford a missed call.
@@ -64,7 +64,7 @@ export function Footer() {
 
         <div className="mt-12 flex flex-col gap-3 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm text-muted">
-            © {new Date().getFullYear()} Parasaite
+            © {new Date().getFullYear()} Parasite
           </p>
           <p className="text-sm text-muted">Answer · Qualify · Book · Support</p>
         </div>

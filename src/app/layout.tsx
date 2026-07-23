@@ -22,27 +22,27 @@ const serif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: "Parasaite | AI Voice Agents for Business Phone Calls",
+  title: "Parasite | AI Voice Agents for Business Phone Calls",
   description:
-    "Parasaite builds AI employees that answer calls, qualify leads, book appointments, and update your CRM — 24/7.",
+    "Parasite builds AI employees that answer calls, qualify leads, book appointments, and update your CRM — 24/7.",
   keywords: [
     "AI voice agents",
     "AI phone agents",
     "inbound call automation",
     "outbound sales AI",
     "appointment booking",
-    "Parasaite",
+    "Parasite",
   ],
   openGraph: {
-    title: "Parasaite | AI Voice Agents",
+    title: "Parasite | AI Voice Agents",
     description:
       "Every call answered. Every lead qualified. Every appointment booked.",
     type: "website",
-    siteName: "Parasaite",
+    siteName: "Parasite",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Parasaite | AI Voice Agents",
+    title: "Parasite | AI Voice Agents",
     description:
       "AI voice agents that answer, qualify, book, and support — around the clock.",
   },

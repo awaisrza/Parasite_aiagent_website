@@ -35,7 +35,7 @@ export function Navbar() {
           href="#top"
           className="font-serif text-xl tracking-tight text-foreground"
         >
-          Parasaite
+          Parasite
         </a>
 
         <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">

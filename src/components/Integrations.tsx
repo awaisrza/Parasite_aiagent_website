@@ -40,7 +40,7 @@ export function Integrations() {
           <SectionHeading
             eyebrow="Integrations"
             title="The call writes itself into your stack."
-            description="Parasaite updates the systems your team already lives in — without copy-paste after every conversation."
+            description="Parasite updates the systems your team already lives in — without copy-paste after every conversation."
             serif
           />
 

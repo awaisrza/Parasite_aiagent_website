@@ -8,7 +8,7 @@ import { FadeIn } from "./ui/FadeIn";
 const timeline = [
   { t: "0:02", label: "Call answered", detail: "Greeting + identity check" },
   { t: "0:18", label: "Intent detected", detail: "Book inspection" },
-  { t: "0:41", label: "Knowledge lookup", detail: "Service area + slots" },
+  { t: "0:41", label: "Availability checked", detail: "Service area + slots" },
   { t: "1:05", label: "Lead qualified", detail: "Budget + timeline confirmed" },
   { t: "1:22", label: "Appointment booked", detail: "Thu 2:00 PM" },
   { t: "1:28", label: "CRM synced", detail: "HubSpot deal created" },
@@ -19,11 +19,6 @@ const surfaces = [
     eyebrow: "AI Transcript",
     title: "Word-level clarity",
     body: "Live transcript with speaker labels, sentiment, and searchable history.",
-  },
-  {
-    eyebrow: "Knowledge Search",
-    title: "Answers from your docs",
-    body: "Policies, pricing, and FAQs retrieved mid-call — never guessed.",
   },
   {
     eyebrow: "Lead Score",
@@ -193,7 +188,7 @@ export function ProductShowcase() {
         <SectionHeading
           eyebrow="Product"
           title="The interface explains the product."
-          description="Purpose-built surfaces for transcripts, timelines, knowledge, scoring, calendars, and CRM — not screenshots of something else."
+          description="Purpose-built surfaces for transcripts, timelines, scoring, calendars, and CRM — not screenshots of something else."
           serif
         />
 

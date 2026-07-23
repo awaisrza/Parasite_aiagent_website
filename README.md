@@ -1,6 +1,6 @@
-# Parasaite
+# Parasite
 
-Premium marketing site for **Parasaite** — AI voice agents for sales, support, lead qualification, and appointment booking.
+Premium marketing site for **Parasite** — AI voice agents for sales, support, lead qualification, and appointment booking.
 
 ## Stack
 

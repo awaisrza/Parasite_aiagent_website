@@ -6,7 +6,7 @@ import { FadeIn } from "./ui/FadeIn";
 const quotes = [
   {
     quote:
-      "We stopped losing weekend jobs. Parasaite books the appointment, updates HubSpot, and our crew shows up ready.",
+      "We stopped losing weekend jobs. Parasite books the appointment, updates HubSpot, and our crew shows up ready.",
     name: "Maya Chen",
     role: "COO, Fieldwork Co",
     initials: "MC",
@@ -33,8 +33,8 @@ export function Testimonials() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Customers"
-          title="Operators who trust Parasaite with the phone."
-          description="Teams in home services, healthcare, and solar use Parasaite as frontline staff — not a science experiment."
+          title="Operators who trust Parasite with the phone."
+          description="Teams in home services, healthcare, and solar use Parasite as frontline staff — not a science experiment."
           serif
         />
 

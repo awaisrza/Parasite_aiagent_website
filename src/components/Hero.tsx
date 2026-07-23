@@ -8,7 +8,7 @@ import {
   useScroll,
   useTransform,
 } from "framer-motion";
-import { ArrowRight, Calendar, Database, Phone, Search, UserRound } from "lucide-react";
+import { ArrowRight, Calendar, Database, Phone, UserRound } from "lucide-react";
 import { Button } from "./ui/Button";
 
 const transcript = [
@@ -31,7 +31,6 @@ const transcript = [
 ];
 
 const activityFeed = [
-  { icon: Search, label: "Knowledge", value: "Storm inspection protocol" },
   { icon: UserRound, label: "Qualification", value: "Score 86 · Ready" },
   { icon: Calendar, label: "Calendar", value: "Thu · 2:00 PM reserved" },
   { icon: Database, label: "CRM", value: "Lead updated in HubSpot" },
@@ -165,7 +164,7 @@ function LiveCallPanel() {
                       style={{ animationDelay: "0.4s" }}
                     />
                   </span>
-                  Checking knowledge, calendar, and CRM…
+                  Checking calendar and CRM…
                 </div>
               ) : null}
             </div>
@@ -247,7 +246,7 @@ export function Hero() {
           transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
         >
           <p className="font-serif text-5xl tracking-tight text-foreground sm:text-6xl lg:text-[4.75rem] lg:leading-[0.95]">
-            Parasaite
+            Parasite
           </p>
           <h1 className="mt-7 max-w-xl font-display text-3xl font-medium leading-[1.12] tracking-tight text-foreground sm:text-4xl lg:text-[2.65rem]">
             AI employees that answer the phone like your best agent.

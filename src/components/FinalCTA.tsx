@@ -17,15 +17,15 @@ export function FinalCTA() {
                 Scale conversations, not headcount.
               </p>
               <p className="mt-5 text-base leading-relaxed text-muted sm:text-lg">
-                We’ll run Parasaite against your use case — inbound, outbound, or
+                We’ll run Parasite against your use case — inbound, outbound, or
                 both — and leave you with a clear rollout plan.
               </p>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-                <Button href="mailto:sales@parasaite.ai">
+                <Button href="mailto:sales@parasite.ai">
                   Book a demo
                   <ArrowRight className="h-4 w-4" />
                 </Button>
-                <Button href="mailto:sales@parasaite.ai" variant="secondary">
+                <Button href="mailto:sales@parasite.ai" variant="secondary">
                   Contact sales
                 </Button>
               </div>

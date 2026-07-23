@@ -10,7 +10,6 @@ import {
   RefreshCw,
   Shuffle,
   BarChart3,
-  BookOpen,
 } from "lucide-react";
 import { SectionHeading } from "./ui/SectionHeading";
 import { FadeIn } from "./ui/FadeIn";
@@ -30,11 +29,6 @@ const capabilities = [
     icon: Brain,
     title: "Memory",
     line: "Prior calls and preferences carry into the next conversation.",
-  },
-  {
-    icon: BookOpen,
-    title: "Knowledge base",
-    line: "Ground every answer in your docs, policies, and playbooks.",
   },
   {
     icon: Headphones,
@@ -79,7 +73,7 @@ export function Capabilities() {
           serif
         />
 
-        <div className="grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-5">
+        <div className="grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
           {capabilities.map((item, i) => {
             const Icon = item.icon;
             return (

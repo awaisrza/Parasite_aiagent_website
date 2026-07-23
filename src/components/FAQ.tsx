@@ -9,7 +9,7 @@ import { FadeIn } from "./ui/FadeIn";
 const faqs = [
   {
     q: "How quickly can we go live?",
-    a: "Most teams launch a first agent in days — not months. We start from your call scripts, knowledge base, and calendar rules.",
+    a: "Most teams launch a first agent in days — not months. We start from your call scripts, FAQs, and calendar rules.",
   },
   {
     q: "Will callers know they’re speaking with AI?",
@@ -17,7 +17,7 @@ const faqs = [
   },
   {
     q: "What happens when a caller needs a human?",
-    a: "Parasaite warm-transfers with full context: transcript, intent, sentiment, and CRM fields. Your rep never starts from zero.",
+    a: "Parasite warm-transfers with full context: transcript, intent, sentiment, and CRM fields. Your rep never starts from zero.",
   },
   {
     q: "Can it book into our existing calendar?",
