@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
@@ -206,7 +206,6 @@ function LiveCallPanel() {
         </div>
 
         <div className="grid lg:grid-cols-[1.25fr_1fr]">
-          {/* Left: conversation */}
           <div className="flex h-[460px] flex-col border-b border-border p-5 lg:border-b-0 lg:border-r">
             {phase === "ringing" ? (
               <div className="flex flex-1 flex-col items-center justify-center gap-5">
@@ -311,7 +310,6 @@ function LiveCallPanel() {
             )}
           </div>
 
-          {/* Right: workspace — single list, active row highlighted */}
           <div className="flex h-[460px] flex-col bg-black/25 p-5">
             <div className="mb-4 flex shrink-0 items-center justify-between">
               <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
@@ -363,11 +361,11 @@ function LiveCallPanel() {
 
 export function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden pt-28 pb-20 lg:pt-40 lg:pb-32">
+    <section id="top" className="relative overflow-hidden pt-28 pb-20 lg:pt-36 lg:pb-28">
       <div className="atmosphere pointer-events-none absolute inset-0" />
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px hairline" />
 
-      <div className="relative mx-auto grid max-w-7xl items-start gap-12 px-4 sm:px-6 lg:grid-cols-[0.92fr_1.08fr] lg:gap-14 lg:px-8 lg:pt-2">
+      <div className="relative mx-auto grid max-w-7xl items-start gap-12 px-4 sm:px-6 lg:grid-cols-[0.92fr_1.08fr] lg:gap-14 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 22 }}
           animate={{ opacity: 1, y: 0 }}
