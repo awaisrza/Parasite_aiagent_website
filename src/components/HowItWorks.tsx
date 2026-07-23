@@ -70,7 +70,6 @@ export function HowItWorks() {
 
         <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
           <div className="relative space-y-2">
-            <div className="absolute bottom-0 left-0 top-0 w-px bg-border" />
             {steps.map((step, i) => {
               const isActive = i === active;
               return (
