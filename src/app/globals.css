@@ -201,6 +201,36 @@ body {
   animation: caret-blink 1s step-end infinite;
 }
 
+/* Thin, dark scrollbars to match the UI */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(244, 242, 236, 0.2) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(244, 242, 236, 0.2);
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(244, 242, 236, 0.35);
+}
+
+*::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-wave,
   .animate-pulse-dot,
