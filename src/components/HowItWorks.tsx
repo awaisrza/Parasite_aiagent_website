@@ -59,12 +59,12 @@ export function HowItWorks() {
   const current = steps[active];
 
   return (
-    <section id="how-it-works" className="border-y border-border py-24 lg:py-32">
+    <section id="how-it-works" className="section-pad border-y border-border">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" ref={sectionRef}>
         <SectionHeading
           eyebrow="How Parasite works"
           title="From first ring to closed loop."
-          description="One conversation drives qualification, booking, CRM updates, and escalation — without a script falling apart."
+          description="Answer instantly. Qualify. Book. Sync. Transfer only when a human should take over."
           serif
         />
 

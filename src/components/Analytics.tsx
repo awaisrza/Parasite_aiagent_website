@@ -21,12 +21,12 @@ export function Analytics() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <section className="py-24 lg:py-32">
+    <section className="section-pad">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Analytics"
-          title="See the business impact of every conversation."
-          description="Track volume, bookings, conversion, and savings from one enterprise view — built for operators, not vanity charts."
+          title="See what every conversation produces."
+          description="Volume, bookings, conversion, and savings — built for operators, not vanity charts."
           serif
         />
 

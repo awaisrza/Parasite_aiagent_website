@@ -34,7 +34,7 @@ export function Integrations() {
   const rowB = systems.slice(7);
 
   return (
-    <section id="integrations" className="border-y border-border py-24 lg:py-32">
+    <section id="integrations" className="section-pad border-y border-border">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-start gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           <SectionHeading

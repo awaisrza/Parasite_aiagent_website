@@ -73,7 +73,7 @@ export function Industries() {
   const current = industries[active];
 
   return (
-    <section id="industries" className="py-24 lg:py-32">
+    <section id="industries" className="section-pad">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Industry solutions"

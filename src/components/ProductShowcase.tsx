@@ -14,34 +14,6 @@ const timeline = [
   { t: "1:28", label: "CRM synced", detail: "HubSpot deal created" },
 ];
 
-const surfaces = [
-  {
-    eyebrow: "AI Transcript",
-    title: "Word-level clarity",
-    body: "Live transcript with speaker labels, sentiment, and searchable history.",
-  },
-  {
-    eyebrow: "Lead Score",
-    title: "Qualified before handoff",
-    body: "Budget, urgency, and fit scored while the conversation is still warm.",
-  },
-  {
-    eyebrow: "Workflow Builder",
-    title: "Design once, run forever",
-    body: "Branch greetings, qualification paths, booking rules, and escalations.",
-  },
-  {
-    eyebrow: "Voice Settings",
-    title: "Sound like your brand",
-    body: "Pace, tone, and personality tuned to how your best agents speak.",
-  },
-  {
-    eyebrow: "Conversation Memory",
-    title: "Context that sticks",
-    body: "Prior calls, preferences, and open tickets available on the next ring.",
-  },
-];
-
 function CallTimeline() {
   const reduceMotion = useReducedMotion();
   const [active, setActive] = useState(0);
@@ -56,27 +28,25 @@ function CallTimeline() {
     <div className="surface-elevated h-full rounded-2xl p-5 sm:p-6">
       <div className="mb-6 flex items-center justify-between gap-4">
         <div>
-          <p className="text-xs uppercase tracking-[0.16em] text-muted">
-            Conversation Timeline
+          <p className="text-[11px] uppercase tracking-[0.16em] text-muted">
+            AI call timeline
           </p>
           <p className="mt-1 font-display text-lg font-medium text-foreground">
-            One call, fully instrumented
+            One conversation, end to end
           </p>
         </div>
         <span className="rounded-md border border-border px-2 py-1 text-[11px] text-muted">
           1:34
         </span>
       </div>
-      <ol className="space-y-2.5">
+      <ol className="space-y-2">
         {timeline.map((step, i) => {
           const isActive = i === active || (reduceMotion && i <= 3);
           return (
             <li
               key={step.t}
-              className={`relative flex gap-4 rounded-xl border px-3 py-3 transition-colors ${
-                isActive
-                  ? "border-accent/30 bg-accent-soft"
-                  : "border-transparent"
+              className={`relative flex gap-4 rounded-xl border px-3 py-3 transition-colors duration-300 ${
+                isActive ? "border-accent/30 bg-accent-soft" : "border-transparent"
               }`}
             >
               <span className="w-10 shrink-0 font-mono text-xs tabular-nums text-muted">
@@ -110,8 +80,8 @@ function CalendarPanel() {
 
   return (
     <div className="surface-elevated h-full rounded-2xl p-5 sm:p-6">
-      <p className="text-xs uppercase tracking-[0.16em] text-muted">
-        Appointment Calendar
+      <p className="text-[11px] uppercase tracking-[0.16em] text-muted">
+        Appointment scheduling
       </p>
       <p className="mt-1 font-display text-lg font-medium text-foreground">
         Booked while talking
@@ -123,24 +93,27 @@ function CalendarPanel() {
           </div>
         ))}
         {slots.flatMap((row, ri) =>
-          row.map((open, ci) => (
-            <motion.div
-              key={`${ri}-${ci}`}
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: (ri * 5 + ci) * 0.03 }}
-              className={`flex h-12 items-center justify-center rounded-lg border text-xs ${
-                open && ri === 1 && ci === 3
-                  ? "border-accent/40 bg-accent-soft text-accent"
-                  : open
-                    ? "border-border bg-white/[0.03] text-foreground"
-                    : "border-transparent bg-white/[0.015] text-muted/50"
-              }`}
-            >
-              {open ? (ri === 1 && ci === 3 ? "2:00" : "·") : ""}
-            </motion.div>
-          )),
+          row.map((open, ci) => {
+            const booked = open && ri === 1 && ci === 3;
+            return (
+              <motion.div
+                key={`${ri}-${ci}`}
+                initial={{ opacity: 0, y: 6 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: (ri * 5 + ci) * 0.03 }}
+                className={`flex h-12 items-center justify-center rounded-lg border text-xs ${
+                  booked
+                    ? "border-accent/40 bg-accent-soft text-accent"
+                    : open
+                      ? "border-border bg-white/[0.03] text-foreground"
+                      : "border-transparent bg-white/[0.015] text-muted/50"
+                }`}
+              >
+                {booked ? "2:00" : open ? "·" : ""}
+              </motion.div>
+            );
+          }),
         )}
       </div>
       <p className="mt-5 text-xs text-muted">Synced to Google Calendar + HubSpot</p>
@@ -158,7 +131,9 @@ function CrmPanel() {
 
   return (
     <div className="surface-elevated h-full rounded-2xl p-5 sm:p-6">
-      <p className="text-xs uppercase tracking-[0.16em] text-muted">CRM Integration</p>
+      <p className="text-[11px] uppercase tracking-[0.16em] text-muted">
+        CRM synchronization
+      </p>
       <p className="mt-1 font-display text-lg font-medium text-foreground">
         Written before hang-up
       </p>
@@ -181,43 +156,124 @@ function CrmPanel() {
   );
 }
 
+function TranscriptPanel() {
+  return (
+    <div className="surface-elevated h-full rounded-2xl p-5 sm:p-6">
+      <p className="text-[11px] uppercase tracking-[0.16em] text-muted">Live transcript</p>
+      <p className="mt-1 font-display text-lg font-medium text-foreground">
+        Word-level clarity
+      </p>
+      <div className="mt-5 space-y-2.5">
+        <div className="rounded-xl rounded-tr-md bg-accent px-3.5 py-2.5 text-sm text-white">
+          Thursday afternoon works best.
+        </div>
+        <div className="rounded-xl rounded-tl-md border border-border bg-white/[0.04] px-3.5 py-2.5 text-sm text-foreground">
+          Thursday at 2:00 PM is open. I’ve booked it.
+        </div>
+      </div>
+      <p className="mt-4 text-xs text-muted">Searchable · Speaker labeled · Timestamped</p>
+    </div>
+  );
+}
+
+function VoiceSettingsPanel() {
+  return (
+    <div className="surface-elevated h-full rounded-2xl p-5 sm:p-6">
+      <p className="text-[11px] uppercase tracking-[0.16em] text-muted">Voice settings</p>
+      <p className="mt-1 font-display text-lg font-medium text-foreground">
+        Sound like your brand
+      </p>
+      <div className="mt-6 space-y-4">
+        {[
+          { label: "Pace", value: 62 },
+          { label: "Warmth", value: 78 },
+          { label: "Formality", value: 45 },
+        ].map((row) => (
+          <div key={row.label}>
+            <div className="mb-1.5 flex justify-between text-xs">
+              <span className="text-muted">{row.label}</span>
+              <span className="tabular-nums text-foreground">{row.value}</span>
+            </div>
+            <div className="h-1.5 overflow-hidden rounded-full bg-white/[0.06]">
+              <motion.div
+                className="h-full rounded-full bg-accent"
+                initial={{ width: 0 }}
+                whileInView={{ width: `${row.value}%` }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.7 }}
+              />
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function MemoryPanel() {
+  return (
+    <div className="surface-elevated h-full rounded-2xl p-5 sm:p-6">
+      <p className="text-[11px] uppercase tracking-[0.16em] text-muted">
+        Conversation memory
+      </p>
+      <p className="mt-1 font-display text-lg font-medium text-foreground">
+        Context that sticks
+      </p>
+      <div className="mt-6 space-y-2">
+        {[
+          "Prior call · Mar 12 · Estimate sent",
+          "Prefers afternoon appointments",
+          "Open ticket · Roof leak follow-up",
+        ].map((item, i) => (
+          <motion.div
+            key={item}
+            initial={{ opacity: 0, y: 8 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: i * 0.08 }}
+            className="rounded-xl border border-border bg-white/[0.02] px-3.5 py-2.5 text-sm text-foreground"
+          >
+            {item}
+          </motion.div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function ProductShowcase() {
   return (
-    <section id="platform" className="py-24 lg:py-32">
+    <section id="platform" className="section-pad">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Product"
           title="The interface explains the product."
-          description="Purpose-built surfaces for transcripts, timelines, scoring, calendars, and CRM — not screenshots of something else."
+          description="Purpose-built surfaces for timelines, calendars, CRM, transcripts, and voice — not screenshots of something else."
           serif
         />
 
         <div className="grid gap-4 lg:grid-cols-3">
-          <FadeIn className="lg:col-span-1">
+          <FadeIn>
             <CallTimeline />
           </FadeIn>
-          <FadeIn delay={0.08} className="lg:col-span-1">
+          <FadeIn delay={0.06}>
             <CalendarPanel />
           </FadeIn>
-          <FadeIn delay={0.12} className="lg:col-span-1">
+          <FadeIn delay={0.1}>
             <CrmPanel />
           </FadeIn>
         </div>
 
-        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {surfaces.map((item, i) => (
-            <FadeIn key={item.eyebrow} delay={0.04 * i}>
-              <article className="surface h-full rounded-2xl p-5 transition-colors hover:border-border-strong sm:p-6">
-                <p className="text-[11px] uppercase tracking-[0.16em] text-muted">
-                  {item.eyebrow}
-                </p>
-                <h3 className="mt-3 font-display text-lg font-medium text-foreground">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{item.body}</p>
-              </article>
-            </FadeIn>
-          ))}
+        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <FadeIn delay={0.04}>
+            <TranscriptPanel />
+          </FadeIn>
+          <FadeIn delay={0.08}>
+            <VoiceSettingsPanel />
+          </FadeIn>
+          <FadeIn delay={0.12}>
+            <MemoryPanel />
+          </FadeIn>
         </div>
       </div>
     </section>

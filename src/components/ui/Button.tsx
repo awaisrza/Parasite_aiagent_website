@@ -11,9 +11,9 @@ type ButtonProps = {
 
 const variants = {
   primary:
-    "bg-accent text-white hover:bg-[#527eff] shadow-[0_1px_0_rgba(255,255,255,0.14)_inset,0_10px_28px_rgba(59,108,255,0.28)]",
+    "bg-accent text-white hover:bg-[#527eff] hover:-translate-y-px active:translate-y-0 shadow-[0_1px_0_rgba(255,255,255,0.16)_inset,0_10px_28px_rgba(59,108,255,0.3)] hover:shadow-[0_1px_0_rgba(255,255,255,0.18)_inset,0_14px_32px_rgba(59,108,255,0.38)]",
   secondary:
-    "border border-border-strong bg-white/[0.03] text-foreground hover:bg-white/[0.06]",
+    "border border-border-strong bg-white/[0.03] text-foreground hover:bg-white/[0.07] hover:border-foreground/25 hover:-translate-y-px active:translate-y-0",
   ghost: "text-muted hover:text-foreground",
 };
 

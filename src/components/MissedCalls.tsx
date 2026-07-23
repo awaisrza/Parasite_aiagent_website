@@ -108,11 +108,11 @@ export function MissedCalls() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <section className="py-24 lg:py-32">
+    <section className="section-pad">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="The cost of silence"
-          title="Businesses lose customers between rings."
+          title="Customers leave between rings."
           description="Every unanswered call is a missed booking, a colder lead, and another reason to call your competitor."
           serif
         />
