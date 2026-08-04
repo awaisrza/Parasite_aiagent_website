@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
@@ -35,9 +35,9 @@ const transcript = [
 ];
 
 const workspaceSteps = [
-  { icon: UserRound, label: "Qualification", value: "Score 86 · Ready" },
+  { icon: UserRound, label: "Qualification", value: "Qualified" },
   { icon: Calendar, label: "Calendar", value: "Thu · 2:00 PM reserved" },
-  { icon: Database, label: "CRM", value: "Lead updated in HubSpot" },
+  { icon: Database, label: "CRM", value: "Lead updated" },
   { icon: Phone, label: "Transfer", value: "Available if requested" },
   { icon: FileText, label: "Summary", value: "Call notes drafted" },
 ];
@@ -70,7 +70,6 @@ function LiveCallPanel() {
     reduceMotion ? workspaceSteps.length - 1 : -1,
   );
   const [seconds, setSeconds] = useState(reduceMotion ? 94 : 0);
-  const [score, setScore] = useState(reduceMotion ? 86 : 42);
   const [status, setStatus] = useState<"listening" | "reasoning" | "speaking" | "complete">(
     reduceMotion ? "complete" : "listening",
   );
@@ -112,7 +111,6 @@ function LiveCallPanel() {
         setTypedText("");
         setWorkspaceIndex(-1);
         setSeconds(0);
-        setScore(42);
         setStatus("listening");
 
         await wait(1600);
@@ -136,14 +134,12 @@ function LiveCallPanel() {
           setVisibleCount(i + 1);
           setTypedText("");
           setWorkspaceIndex((w) => Math.min(w + 1, workspaceSteps.length - 1));
-          setScore((s) => Math.min(86, s + 11));
           setStatus("listening");
           await wait(400);
         }
 
         if (cancelled) return;
         setWorkspaceIndex(workspaceSteps.length - 1);
-        setScore(86);
         setStatus("complete");
         setPhase("summary");
         clearInterval(tick);
@@ -301,7 +297,7 @@ function LiveCallPanel() {
                         Call summary
                       </p>
                       <p className="mt-1 text-sm leading-snug text-foreground">
-                        Storm inspection booked Thu 2:00 PM · Score 86 · HubSpot updated
+                        Storm inspection booked Thu 2:00 PM · Qualify
                       </p>
                     </div>
                   ) : null}
@@ -315,7 +311,6 @@ function LiveCallPanel() {
               <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
                 Agent workspace
               </p>
-              <p className="font-mono text-xs tabular-nums text-accent">Score {score}</p>
             </div>
 
             <div className="flex min-h-0 flex-1 flex-col justify-center gap-2">
@@ -363,7 +358,6 @@ export function Hero() {
   return (
     <section id="top" className="relative overflow-hidden pt-28 pb-20 lg:pt-36 lg:pb-28">
       <div className="atmosphere pointer-events-none absolute inset-0" />
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-px hairline" />
 
       <div className="relative mx-auto grid max-w-7xl items-start gap-12 px-4 sm:px-6 lg:grid-cols-[0.92fr_1.08fr] lg:gap-14 lg:px-8">
         <motion.div
@@ -376,11 +370,12 @@ export function Hero() {
           </p>
           <h1 className="mt-8 max-w-xl font-display text-[1.85rem] font-medium leading-[1.12] tracking-tight text-foreground sm:text-4xl lg:text-[2.75rem]">
             Every call answered.
-            <span className="mt-1 block text-muted">Every lead handled.</span>
+            <span className="mt-1 block text-muted">Every lead captured.</span>
+            <span className="mt-1 block text-muted">Every opportunity counted.</span>
           </h1>
           <p className="mt-6 max-w-md text-base leading-relaxed text-muted sm:text-lg">
-            AI voice agents that take inbound calls, qualify leads, book
-            appointments, and update your CRM — without adding headcount.
+            Your best employee never sleeps — answering inbound, qualifying leads,
+            booking appointments, and updating CRM around the clock.
           </p>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
             <Button href="#demo">
@@ -388,7 +383,7 @@ export function Hero() {
               <ArrowRight className="h-4 w-4" />
             </Button>
             <Button href="#how-it-works" variant="secondary">
-              Watch a live call
+              See one call end to end
             </Button>
           </div>
           <p className="mt-8 text-xs tracking-wide text-muted">

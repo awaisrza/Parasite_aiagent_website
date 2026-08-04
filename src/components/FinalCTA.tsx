@@ -14,11 +14,12 @@ export function FinalCTA() {
             <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px hairline" />
             <div className="relative max-w-2xl">
               <p className="font-serif text-4xl tracking-tight text-foreground sm:text-5xl lg:text-[3.75rem] lg:leading-[1.05]">
-                Your AI never misses a customer.
+                Every conversation matters.
+                <span className="mt-2 block text-muted">Let your AI handle the next one.</span>
               </p>
               <p className="mt-6 max-w-lg text-base leading-relaxed text-muted sm:text-lg">
-                We’ll run Parasite against your inbound or outbound use case — and
-                leave you with a clear rollout plan.
+                We’ll run Parasite on your inbound or outbound use case — and leave you
+                with a clear rollout plan.
               </p>
               <div className="mt-10 flex flex-col gap-3 sm:flex-row">
                 <Button href="mailto:sales@parasite.ai">

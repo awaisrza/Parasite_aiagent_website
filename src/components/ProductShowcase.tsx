@@ -11,7 +11,7 @@ const timeline = [
   { t: "0:41", label: "Availability checked", detail: "Service area + slots" },
   { t: "1:05", label: "Lead qualified", detail: "Budget + timeline confirmed" },
   { t: "1:22", label: "Appointment booked", detail: "Thu 2:00 PM" },
-  { t: "1:28", label: "CRM synced", detail: "HubSpot deal created" },
+  { t: "1:28", label: "CRM synced", detail: "Deal created" },
 ];
 
 function CallTimeline() {
@@ -116,7 +116,7 @@ function CalendarPanel() {
           }),
         )}
       </div>
-      <p className="mt-5 text-xs text-muted">Synced to Google Calendar + HubSpot</p>
+      <p className="mt-5 text-xs text-muted">Synced to Google Calendar</p>
     </div>
   );
 }

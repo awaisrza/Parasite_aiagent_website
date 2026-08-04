@@ -113,7 +113,7 @@ export function MissedCalls() {
         <SectionHeading
           eyebrow="The cost of silence"
           title="Customers leave between rings."
-          description="Every unanswered call is a missed booking, a colder lead, and another reason to call your competitor."
+          description="Missed calls become missed revenue. Parasite answers instantly — so the opportunity doesn’t walk."
           serif
         />
 

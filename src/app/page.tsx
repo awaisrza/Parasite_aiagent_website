@@ -2,7 +2,7 @@ import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { TrustedBy } from "@/components/TrustedBy";
 import { MissedCalls } from "@/components/MissedCalls";
-import { HowItWorks } from "@/components/HowItWorks";
+import { CallStory } from "@/components/CallStory";
 import { ProductShowcase } from "@/components/ProductShowcase";
 import { Capabilities } from "@/components/Capabilities";
 import { Industries } from "@/components/Industries";
@@ -21,7 +21,7 @@ export default function Home() {
         <Hero />
         <TrustedBy />
         <MissedCalls />
-        <HowItWorks />
+        <CallStory />
         <ProductShowcase />
         <Capabilities />
         <Industries />
